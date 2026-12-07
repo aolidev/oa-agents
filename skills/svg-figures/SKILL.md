@@ -30,7 +30,7 @@ python3 -I <skill-dir>/verify_svg.py <figure.svg>
 
 ## 3. Animation
 
-10. `@keyframes` and SMIL may change `fill`, `stroke`, `opacity`, `stroke-dashoffset`, `transform`. Always add `@media (prefers-reduced-motion: reduce) { * { animation: none } }`.
+10. `@keyframes` may change `fill`, `stroke`, `opacity`, `stroke-dashoffset`, `transform`. The base CSS draws the final frame; every `animation` sits inside `@media (prefers-reduced-motion: no-preference)`. No SMIL: reduced motion cannot stop it. No `*` selector (sanitisers drop it).
 11. Do not animate `href`, `class`, `id`, `style` or position properties.
 
 ## 4. Forbidden
@@ -62,7 +62,8 @@ python3 -I <skill-dir>/verify_svg.py <figure.svg>
 
 ## 7. Text
 
-27. 8 text items at most, 4 words a label, no sentences.
+27. Concept figure: 8 text items at most, 4 words a label, no sentences.
+27b. Annotated chart (callout style, section 10): category labels, up to 5 two-line callouts and one total a panel. A callout counts as one item. Still 4 words a label on the chart; a callout line may be a short phrase.
 28. Three sizes: title 44, label 30, note 24 units. Never below 24.
 29. Foreground for labels, muted-foreground for notes, primary for the one thing to look at.
 30. Text width = characters x font-size x 0.55 (sans) or 0.62 (mono). The box is that plus 24 units at least.
@@ -79,6 +80,8 @@ python3 -I <skill-dir>/verify_svg.py <figure.svg>
 
 ## 9. Verify before delivery
 
+36a. Options: when asked for drafts, show 3 options on one sheet (one PNG), unfiltered; give the recommendation last. The operator often picks the most literal and the most interactive one.
+
 37. Render in a browser at 1600 x 900 and 540 x 304, light and dark, when a browser is available.
 38. No two `<text>` elements intersect; each sits inside its container minus 12 units.
 39. Report `viewBox`, text item count, smallest font size and the verifier status.
@@ -87,4 +90,7 @@ python3 -I <skill-dir>/verify_svg.py <figure.svg>
 
 - **Annotation (two lines):** line 1 is a short plain phrase in sentence case that states the point, bold, mono, 24 units at least. Line 2 is the plain note, mono, weight 400. Foreground colour, never accent. Left-aligned. Baseline gap 26 to 28 units. 80 characters a line at most.
 - **Quote:** a thin vertical bar on the left (stroke 3, round cap), 24 to 32 units from the text. Lines left-aligned, about 20 percent larger than body text. Highlight arrows in accent at opacity 0.45, stroke 2.
-- **No boxes by default:** free text and simple shapes over card borders.
+- **No boxes by default:** free text and simple shapes over card borders. Highlight with a dark accent fill, never with a frame or a card.
+- **Callout (where a cost hides):** a compact chart takes about 70 percent on the left; the callouts sit in a text column on the right, never inside the chart. Each callout: an accent dot (radius 9, `var(--background)` stroke 3) on the exact segment, a muted elbow leader (stroke 3) that leaves the chart vertically, then runs horizontally and stops 16 units before the text, never across a bar. Line 1 sans 600 foreground: what it is. Line 2 muted: the amount ("$8k of $40k"). Baseline gap 28, callout pitch 72. Accent only on the hidden part; everything else muted.
+- **Perception and reality:** two stacked panels with the same x positions, category labels once at the bottom. Top: what the bill shows (muted bars, one label). Bottom: where the cost really sits (the same bars split muted and accent, plus an accent total). Add a muted note that names the example ("Example monthly bill, $100k"). The numbers add up. Panel titles are allowed when a figure has 2 panels or more; a single-panel figure has no title text.
+- **Literal over abstract:** draw the real system (a database with its 2 copies, logs elsewhere, the archive in another region) and name real products, not "storage" boxes. Real 3D shapes (bucket, memory chip, disk), not cubes. An analogy must hold exactly. Show a trend as "usually", never a false strict order. Merge figures that repeat one idea.

@@ -48,11 +48,16 @@ Small: one area, one engineer, no new shared contract. Everything else is heavy.
 
 ## 4. Content
 
-1. `content-writer` writes `<topic>.md` and lists its figure requests.
-2. In one message: `editor` on the text, one `graphics-architect` per figure request.
-3. In one message: one `graphics-builder` per brief.
-4. In one message: `editor` on each built figure and panel (its `<text>` items and visible strings).
-5. The operator reviews and publishes. `design-auditor` only on request. Repo docs: `scribe`.
+Shape and checks: Skill `article-structure`.
+
+1. **Ask once.** One message with the questions in `article-structure` section 1, the RACI table filled with the default, a recommendation for each. Start research that does not need the answers.
+2. In one message: `content-writer` writes `<topic>.md` and lists its figure requests; one `graphics-architect` per figure (the concept list is enough to start).
+3. In one message: `editor` on the text, one `graphics-builder` per brief.
+4. In one message: `editor` on each built figure and page (its `<text>` items and visible strings).
+5. **Preview.** Show each figure and interactive page to the operator before upload. One round; turn each correction into a rule in the project writing guide or the owning skill.
+6. **Drafts.** The project model author builds the runbook first, then the guide, from `<topic>.md`; verify both, save as drafts.
+7. **Cleanup.** List unused media and stale links (`article-structure` section 7). Removal needs the operator's yes.
+8. The operator reviews and publishes. `design-auditor` only on request. Repo docs: `scribe`.
 
 If the ask already names the figures, start the `graphics-architect` briefs in step 1.
 
@@ -67,7 +72,7 @@ If the ask already names the figures, start the `graphics-architect` briefs in s
 | Why it fails | `debugger` |
 | Does it work, is it safe | `tester`, `/code-review`, `/security-review` |
 | Does the text read right | `editor` |
-| What a figure says | `graphics-architect` |
+| What a figure or interactive page says | `graphics-architect` |
 
 ## Dispatch
 

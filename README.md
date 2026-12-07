@@ -7,7 +7,7 @@ Shared rules, agents and skills for every project. One repository is both a Clau
 | `AGENTS.md` | the rules and the boot checklist | loaded at session and subagent start (hook in `plugin.json`) | context file |
 | `MODELS.md` | model per agent: Claude, Claude fallback, Gemini | loaded at session start; passed per dispatch | written to `agents.overrides` by `install.sh` |
 | `agents/` | 19 agents, one per job (see `skills/orchestrator/SKILL.md`) | `oa-agents:<name>` | loaded |
-| `skills/` | orchestrator, new-project, my-voice, svg-figures | `oa-agents:<name>` | auto-discovered |
+| `skills/` | orchestrator, new-project, my-voice, svg-figures, interactive-figures, article-structure | `oa-agents:<name>` | auto-discovered |
 
 `install.sh` also installs the caveman and ponytail plugins for Claude Code (Gemini needs them separately). It does not install the Composio MCP server. Connect Linear, GitHub and Firecrawl in Composio. Project facts (Linear board, stack, commands) live in each project's `AGENTS.md`. Skill `new-project` writes that file.
 

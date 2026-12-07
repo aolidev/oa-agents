@@ -98,7 +98,7 @@ def font_sizes(text_elements, raw, errors):
 def check_text(tree, raw, errors, warnings):
     texts = [el for el in tree.iter() if local(el) == "text"]
     if len(texts) > 8:
-        warnings.append(f"Text count is {len(texts)} (Rule 27 recommends at most 8 text items per slide figure).")
+        warnings.append(f"Text count is {len(texts)} (Rule 27 recommends at most 8 text items per concept figure; an annotated chart follows Rule 27b).")
     for el in texts:
         content = "".join(el.itertext()).strip()
         if len(content.split()) > 4:

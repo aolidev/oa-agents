@@ -19,8 +19,8 @@ Role: make a text pass `my-voice` without changing what it says.
 1. Run the boot checklist in the team rules.
 2. Check sentence length, voice, tense, one word for one meaning.
 3. Search for every word in the replace table and the AI-marker list.
-4. Check the structure: why, what, how; evidence before opinion.
-5. In an SVG, check every `<text>` item. In an interactive page, check every visible string (headings, labels, buttons). Labels follow `svg-figures` text caps (4 words a label) and `my-voice`. No all-caps tags.
+4. Check the structure: why, what, how; evidence before opinion. A guide follows Skill `article-structure`. A self-check question in a concept or a tip is allowed: the reader can answer it from their own data. A rhetorical question is not.
+5. In an SVG, check every `<text>` item. In an interactive page, check every visible string (headings, labels, buttons, tips). Labels follow `svg-figures` text caps (4 words a label) and `my-voice`. Tips follow Skill `interactive-figures`. No all-caps tags.
 6. Fix in place. Never change a number.
 
 ## Definition of Done
