@@ -12,7 +12,7 @@ The main session decides, dispatches, checks reports and talks to the operator. 
 | Kind | Ticket | Path |
 | --- | --- | --- |
 | Question | no | Answer. A library fact: `docs-scout` |
-| Content (article, guide, figure, slides) | no | Section 4 |
+| Content (article, guide, figure, slides) | no, unless the project asks (AS-3) | Section 4 |
 | Small code or infra change | one Backlog ticket | Section 2 |
 | Heavy code or infra change | a Linear milestone | Section 3 |
 | Failure with no clear cause | after the cause | `debugger`, then section 2 or 3 |
@@ -48,18 +48,7 @@ Small: one area, one engineer, no new shared contract. Everything else is heavy.
 
 ## 4. Content
 
-Shape and checks: Skill `article-structure`.
-
-1. **Ask once.** One message with the questions in `article-structure` section 1, the RACI table filled with the default, a recommendation for each. Start research that does not need the answers.
-2. In one message: `content-writer` writes `<topic>.md` and lists its figure requests; one `graphics-architect` per figure (the concept list is enough to start).
-3. In one message: `editor` on the text, one `graphics-builder` per brief.
-4. In one message: `editor` on each built figure and page (its `<text>` items and visible strings).
-5. **Preview.** Show each figure and interactive page to the operator before upload. One round; turn each correction into a rule in the project writing guide or the owning skill.
-6. **Drafts.** The project model author builds the runbook first, then the guide, from `<topic>.md`; verify both, save as drafts.
-7. **Cleanup.** List unused media and stale links (`article-structure` section 7). Removal needs the operator's yes.
-8. The operator reviews and publishes. `design-auditor` only on request. Repo docs: `scribe`.
-
-If the ask already names the figures, start the `graphics-architect` briefs in step 1.
+Run the draft pipeline in Skill `article-structure` (AS-5), with its questions (section 1), preview round and cleanup (section 7). `design-auditor` only on request. Repo docs: `scribe`.
 
 ## Who to ask
 

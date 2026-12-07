@@ -1,100 +1,110 @@
 ---
 name: interactive-figures
-description: House style and build checklist for interactive figures (one HTML page that teaches several concepts) - one 16:9 slide, overview and zoom, pulsing points with short tips, elbow leaders, read-more links, keys, phone layout, byte budget, preview round and a test harness. Use before briefing, building or reviewing an interactive figure.
+description: House style and build checklist for interactive figures (one HTML page that teaches several concepts) - one 16:9 slide, fixed chrome, overview and zoom, part, view and point counts, pulsing points with short tips, read-more coverage, elbow leaders, keys and live regions, motion, phone layout, byte budget and a test harness. Use before briefing, building or reviewing an interactive figure.
 ---
 
 # Interactive figures
 
-The project design reference wins on conflict: its tokens, its page contract, its size caps, its lint and its upload. Visible text follows Skill `my-voice`. Drawing rules (tokens, strokes, accent on one thing) follow Skill `svg-figures`.
+House style for one HTML page that teaches several concepts on one 16:9 slide. The project design reference wins on conflict: its tokens, page contract, size caps, lint and upload. Visible text follows Skill `my-voice`. Drawing, labels and strokes follow Skill `svg-figures` (SF-27, SF-29, SF-34, SF-50, SF-54, SF-55). Options, preview and cleanup follow Skill `article-structure` section 7.
 
 ## 1. Ask before the brief
 
-1. Which live component is the reference? Load it before the first draft.
-2. The current design file: ask for the newest link. A file in the repo can be older.
-3. Where does the text live: tips on the figure (default) or a text column?
-4. Controls or clickable points? Default: points on the figure. Sliders, radios and toggles were all dropped in favour of points.
-5. Tone: define, then ask (default), or numbers and prices?
+- IF-1. Which live component is the reference? Load it before the first draft.
+- IF-2. Ask for the newest design file link. A file in the repo can be older.
+- IF-3. Where does the text live: tips on the figure (default) or a text column?
+- IF-4. Controls or clickable points? Default: points on the figure. Sliders, radios and toggles were all dropped for points.
+- IF-5. Tone: define, then ask (default), or numbers and prices?
 
-## 2. Frame
+## 2. Frame and chrome
 
-- One 16:9 slide (`aspect-ratio: 16 / 9; overflow: hidden`). Title, figure, tips and navigation sit inside it. No page scroll and no frame scroll at desktop widths.
-- Left rail 20 percent, stage 80 percent, figure in the middle of the stage. The overview alone uses the whole stage.
-- Rail, top to bottom: a small copy of the overview (parts clickable, the open part in dark accent), the step list (Overview, then "1 Cache", "2 Database"; the open part lists its concepts as sub-steps; the current step in accent with `aria-current`), then back (ghost) and next (accent; "start" on the overview).
-- A "pause motion" control sits top right. The title keeps clear space for it.
-- Title on top of the stage: "Part · concept title", with a muted "concept n of m" below.
+- IF-6. One 16:9 slide (`aspect-ratio: 16 / 9; overflow: hidden`) holds the title, figure, tips and navigation. No page or frame scroll at desktop widths.
+- IF-7. Left rail 20 percent, stage 80 percent, figure in the middle of the stage. The overview alone uses the whole stage.
+- IF-8. Rail, top to bottom: a small clickable overview (the open part in dark accent), the step list, then back (ghost) and next (accent).
+- IF-9. Step list: "Overview", then "1 Cache", "2 Database". The open part lists its concepts as sub-steps. The current step is in accent with `aria-current`.
+- IF-10. Fixed strings: "<n> parts" on the overview, "<k> of <n>" in a part, "← back", "start →" on the overview, "next →" after it, "pause motion", "steps" on a phone.
+- IF-11. Rail text 0.8125rem for steps, 0.75rem for sub-steps, the counter and pause.
+- IF-12. "pause motion" sits top right with `aria-pressed`. The title keeps clear of it.
+- IF-13. Title on top of the stage: "Part · concept title", 1.375rem, weight 500, with a muted "concept n of m" below.
+- IF-14. The page `<title>` is the slide label in sentence case.
 
 ## 3. Overview and zoom
 
-- The overview is one literal picture of the system (the real path a request takes, such as user, cache, database, object store, archive, backups) in iso 3D with real shapes, not cubes.
-- Next to each part sits a tiny unlabelled copy of its zoom drawing. Opening a part grows that same drawing into the stage.
-- When a part opens, the overview shrinks into the rail, greyscale at half opacity, still. The open part is redrawn in a dark accent fill: no outline, no frame, no card.
-- Camera: a viewBox tween, one animation-frame ticker, 300 ms, `cubic-bezier(.2, .7, .2, 1)`. No camera move inside a part. One moving thing at a time.
+- IF-15. The overview is one literal picture of the system (the real path of a request: user, cache, database, object store, archive, backups) in iso 3D with real shapes (SF-67, SF-68).
+- IF-16. Beside each part sits a tiny unlabelled copy of its zoom drawing. Opening the part grows that drawing into the stage.
+- IF-17. When a part opens, the overview shrinks into the rail: greyscale, opacity 0.5, still.
+- IF-18. The open part is redrawn in a dark accent fill: no outline, no frame, no card.
+- IF-19. Camera: a viewBox tween on one animation-frame ticker, 300 ms, `cubic-bezier(.2, .7, .2, 1)`.
+- IF-20. No camera move inside a part. One moving thing at a time.
 
-## 4. Views and points
+## 4. Parts, views and points
 
-- One concept a view. Every concept the guide names has a view or a point; map them before the build.
-- 1 to 4 points a view. A point: accent dot, halo ring, mono label, and a transparent hit area of 44 px at least.
-- A change point changes the drawing and at least one label (the "after" state, such as a second database for "replicate"). An info point opens only a tip.
-- One point open at a time. A second click closes it and restores the "before" state. Leaving the view resets it.
-- Closed points pulse with the design system's pin wave. An open point holds a steady ring.
+- IF-21. 2 to 6 parts. 1 to 4 views a part. 12 views at most.
+- IF-22. One concept a view. Every concept the guide names has a view or a point, mapped before the build (AS-23).
+- IF-23. 1 to 4 points a view.
+- IF-24. A point: accent dot, halo ring, mono label, and a transparent hit area of 44 px at least.
+- IF-25. A change point changes the drawing and at least one label (the "after" state, such as a second database for "replicate").
+- IF-26. An info point opens only a tip.
+- IF-27. One point open at a time. A second click closes it and restores the "before" state. Leaving the view resets it.
+- IF-28. Closed points pulse with the design system's pin wave. An open point holds a steady ring.
 
 ## 5. Tips
 
-- 3 or 4 lines, 40 characters a line at most, no "$", no brackets:
-  1. the term, bold;
-  2. what it is;
-  3. what it does to the bill, or "Pro: x. Con: y.";
-  4. a self-check question in accent that ends with "?".
-- Then a "Read more" link to the step that solves it. The figure is then the chapter overview: no separate overview slide.
-- Example: "IOPS / Reads and writes the disk does a second / You pay for IOPS above the standard. / Does your app need this speed?"
-- Define, then ask. No prices in tips. Drawing labels may show a simple value that changes ("3,000 a second"). Name products once, inline ("buckets in AWS and GCP, Blob in Azure"), never as a cloud table.
+- IF-29. 3 or 4 lines, 40 characters a line at most, no "$", no brackets.
+- IF-30. Line 1 the term, bold. Line 2 what it is. Line 3 what it does to the bill, or "Pro: x. Con: y.". Line 4 a self-check question in accent that ends with "?".
+  Example: "IOPS / Reads and writes the disk does a second / You pay for IOPS above the standard. / Does your app need this speed?"
+- IF-31. A tip ends with a "Read more" link to the How step that solves it.
+- IF-32. Every How step except the find and commit steps is the target of 1 "Read more" at least, or `<topic>.md` says why not.
+- IF-33. Define, then ask. No prices in tips. A drawing label may show a simple value that changes ("3,000 a second").
+- IF-34. Name products once, inline ("buckets in AWS and GCP, Blob in Azure"), never as a cloud table.
 
-## 6. Layout engine
+## 6. Layout
 
-- Measure the union box of the "before" state, every "after" state and every point label, so a change never runs into the tip.
-- Text keeps a fixed size (labels 13 px mono, tips 14 px sans, title 1.375 rem); only the drawing scales, up to 1.2 (1.6 on a phone). Fit 3 times with a 5 percent text margin.
-- Tip to the right of the figure, or below it when the figure is wide and low. Keep it inside the viewBox.
-- Leader: an elbow line. It starts past the point's own label, runs out past the figure's edge, then turns into the tip. It never crosses the drawing.
+- IF-35. Measure the union box of the "before" state, every "after" state and every point label, so a change never runs into the tip.
+- IF-36. Fixed text sizes: labels 13 px mono, tips 14 px sans, each plus or minus 0.6 px. Only the drawing scales, up to 1.2 (1.6 on a phone).
+- IF-37. Fit 3 times with a 5 percent text margin.
+- IF-38. The tip sits right of the figure, or below it when the figure is wide and low. It stays inside the viewBox.
+- IF-39. The tip is clear of the drawing, points, title, rail and pause.
+- IF-40. Leader: an elbow line from past the point's own label, out past the figure's edge, into the tip. It never crosses the drawing (sampled every 2 units).
 
 ## 7. Keys, focus and access
 
-- Points and hotspots: `role="button"`, `tabindex="0"`, `aria-label`, `aria-pressed`. Enter and Space open (Space calls `preventDefault`). The svg is `role="group"`.
-- Opening a part moves focus to the title (`tabindex="-1"`). Left and right arrows step (also from a focused point, never inside an input). Escape closes the tip first, then goes back to the overview and to the hotspot it left.
-- One polite live region carries the tip text.
-- Pause has `aria-pressed`, stops every loop and makes tweens instant. Under reduced motion: no keyframes, static end states, static cues (an arrow in place of moving cars); the pause control hides. Keyframes sit only inside `prefers-reduced-motion: no-preference`.
+- IF-41. Points and hotspots: `role="button"`, `tabindex="0"`, `aria-label`, `aria-pressed`. The svg is `role="group"`.
+- IF-42. Enter and Space open a point. Space calls `preventDefault`.
+- IF-43. Opening a part moves focus to the title (`tabindex="-1"`).
+- IF-44. Left and right arrows step, also from a focused point, never inside an input.
+- IF-45. Escape closes the tip first, then goes back to the overview, then returns focus to the hotspot it left.
+- IF-46. The scene `aria-label` is one summary sentence, then "Select a part."
+- IF-47. 2 polite live regions at most: one for the tip text, one for view changes.
 
-## 8. Phone (under 44 rem)
+## 8. Motion
 
-The rail becomes a top bar: back, "n of m", next, and a "steps" toggle (`aria-expanded`). The small overview sits above, the figure fills the width, the tip is plain text below with no leader, and its link is 44 px high. The phone may scroll.
+- IF-48. Every transition and tween takes 300 ms at most.
+- IF-49. Pause stops every loop and makes tweens instant.
+- IF-50. Keyframes follow SF-42 and SF-43: the base state is the final frame, motion only under `no-preference`.
+- IF-51. Reduced motion: static end states, static cues (an arrow in place of moving cars), and the pause control hides.
 
-## 9. Byte budget
+## 9. Phone (under 44 rem)
 
-- Build the DOM from data tables in the script; the HTML is a holder of about 1 KB.
-- Short class names; small `createElementNS` helpers (box, cylinder, lines).
-- Keep the source readable and upload a minified copy. Check each part against the project caps before the upload.
+- IF-52. The rail becomes a top bar: back, "n of m", next, and a "steps" toggle with `aria-expanded`.
+- IF-53. The small overview sits above. The figure fills the width. The tip is plain text below, with no leader.
+- IF-54. The tip link is 44 px high. The phone may scroll.
 
-## 10. Preview and versions
+## 10. Byte budget
 
-1. 3 options on one sheet (one PNG) first, unfiltered, recommendation last.
-2. A short brief per revision. The newest brief wins over the older ones.
-3. Build, run the harness, render a montage (light, dark, phone).
-4. Fix every issue the harness or the montage finds before you show it. Never ask about a problem you can fix.
-5. Show the operator. Upload only after the yes; "go" means fix the reported points, then upload.
-6. Keep each build as `r<N>` until one is accepted. Remove the dropped versions and unused files at the end (Skill `article-structure`, cleanup).
+- IF-55. Build the DOM from data tables in the script. The HTML is a holder of about 1 KB.
+- IF-56. Short class names and small `createElementNS` helpers (box, cylinder, lines).
+- IF-57. Keep the source readable. Upload a minified copy, each part under the project cap.
 
-## 11. Harness checklist
+## 11. Build round
 
-Run in a headless browser, light and dark, at 1100, 704 and 375 px wide:
+- IF-58. One short brief per revision. The newest brief wins over the older ones.
+- IF-59. Each revision: build, run the harness (IF-61), render a montage (light, dark, phone).
+- IF-60. Keep each build as `r<N>` until one is accepted. Upload only the accepted one.
 
-- [ ] No console error; `mount` returns a cleanup that removes every listener, timer, observer and animation frame.
-- [ ] 16:9 frame, no scroll and no spill at desktop widths.
-- [ ] Each rail item opens its step; the overview shapes match the last approved revision.
-- [ ] 1 to 4 points a view; each point opens exactly one tip; the tip lines follow section 5.
-- [ ] Tip inside the viewBox, clear of the drawing, points, title, rail and pause.
-- [ ] Leader sampled every 2 units: no hit on the drawing.
-- [ ] A change point changes the drawing and a label; closing restores both.
-- [ ] Rendered text 13 and 14 px (plus or minus 0.6); hit areas 44 px at least.
-- [ ] Enter, Space, arrows and Escape work; focus moves as in section 7; the live region updates.
-- [ ] Each "Read more" link has a real target, a visible focus ring, and scrolls.
-- [ ] Motion: closed points pulse, the open point is steady, pause stops all; reduced motion has no animation.
-- [ ] The project lint passes and every part is under its size cap.
+## 12. Harness
+
+- IF-61. Run in a headless browser, light and dark, at 1100, 704 and 375 px wide. Every rule from IF-6 to IF-57 that a browser can test passes.
+- IF-62. No console error. `mount` returns a cleanup that removes every listener, timer, observer and animation frame.
+- IF-63. Each rail item opens its step. The overview shapes match the last approved revision.
+- IF-64. Each "Read more" link has a real target and a visible focus ring, and it scrolls to the target.
+- IF-65. The project lint passes.

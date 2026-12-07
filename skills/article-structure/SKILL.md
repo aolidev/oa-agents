@@ -1,88 +1,90 @@
 ---
 name: article-structure
-description: The shape of every guide or article - Why (one slide), What (2 to 6 concepts), How (one slide per step), a runbook built 1:1 from the steps - plus the questions to ask the operator first, the preview round, the cleanup before publishing and the fastest way to make the drafts. Use before planning, writing or reviewing a guide.
+description: The shape of every guide or article - the questions up front, the draft pipeline, the RACI default, Why (one slide), What (2 to 6 concepts), How (one slide per step), a runbook built 1:1 from the steps - plus the preview round and the store cleanup. Use before planning, writing or reviewing a guide.
 ---
 
 # Article structure
 
-The project writing guide wins on conflict: it maps this shape to its own blocks, ids and tools. When the project names a template article, copy its shape for every new article unless the operator asks for another; read it before the first draft. Text follows Skill `my-voice`. Figures follow Skill `svg-figures`; interactive figures follow Skill `interactive-figures`.
+These rules set the shape of a guide and the way to make its drafts. The project writing guide and its template article win on conflict: read the template before the first draft and copy its shape, unless the operator asks for another. Text follows Skill `my-voice`, figures Skill `svg-figures` (SF), interactive figures Skill `interactive-figures` (IF).
 
-## 1. Ask up front
+## 1. Questions and pipeline
 
-Ask these in one message before any research. Give each a recommended answer, so the operator can reply "go".
+- AS-1. Ask every question below in one message, before the research. Give each a recommended answer, so the operator can reply "go".
+- AS-2. While you wait for the yes, start the research that does not need the answers.
+- AS-3. Content needs no ticket, unless the project asks for a ticket.
+- AS-4. The questions:
+  1. Why angle: gap (what most people miss), problem and fix, or before and after.
+  2. Concepts: the terms (AS-19), and the format: one interactive figure or one slide a concept.
+  3. Steps: the list, in order, one action each.
+  4. RACI: a table `| Step | R | A | C | I |`, one row a step, filled with the default (AS-6). Ask only for the exceptions.
+  5. Code: AWS, Azure and GCP by default. Ask for any other platform, or "no code" for a step.
+  6. Reference: a sibling guide to follow, for tone only or for structure too. One guide or a series? Which sections are out?
+  7. Destination: drafts in the portal (through its tools) or files in the repo?
+  8. Names: the name of each draft and each figure.
+  9. Tools: the upload and remove tools exist. A missing one blocks the cleanup (AS-42).
+- AS-5. The three drafts are `<topic>.md`, the runbook and the guide. Make them in this order:
+  1. The questions (AS-1). When the ask names the figures, start their briefs now.
+  2. In parallel: `content-writer` on `<topic>.md`, one `graphics-architect` per figure (the concept list is enough).
+  3. In parallel: `editor` on the text, one `graphics-builder` per brief.
+  4. In parallel: `editor` on each built figure and page (its `<text>` items and visible strings).
+  5. The preview round (AS-37 to AS-41).
+  6. The project's model author makes the runbook first, then the guide, from `<topic>.md`. Verify both, save as drafts.
+  7. The cleanup (AS-42 to AS-45). The operator publishes.
 
-1. **Why angle:** gap (what most people miss), problem and fix, or before and after.
-2. **Concepts:** the 2 to 6 terms, and their format: one interactive overview, or one slide per concept.
-3. **Steps:** the list, in order, one action each.
-4. **RACI:** show the table below with the default filled in. Ask only for the exceptions.
-5. **Code:** AWS, Azure and GCP by default. Ask for any other platform, or "no code" for a step.
-6. **Reference:** a sibling guide or series to follow: for tone only, or for structure too? One guide or a series? Which sections are out?
-7. **Destination:** drafts in the portal (through its tools) or files in the repo?
-8. **Tools:** check that the upload and the remove tools exist before the work starts; a missing one blocks the cleanup.
+## 2. RACI
 
-```
-| Step | R | A | C | I |
-| 1 <action> | Engineering | Workload owner | FinOps | - |
-```
+- AS-6. Default: Engineering is Responsible, Workload owner is Accountable, FinOps is Consulted, nobody is Informed.
+- AS-7. A step that FinOps does alone (such as finding the spend) has FinOps as R and A.
+- AS-8. Every other cell is an exception. Record each exception with the operator's answers.
+- AS-9. Use only the project's persona list. A role that is not on it is a code change, not a word in the text.
 
-Default RACI: Workload owner is Accountable, Engineering is Responsible, FinOps is Consulted, nobody is Informed. A step that FinOps runs alone (for example, finding the spend) has FinOps as R and A. Use only the project's persona list; a role that is not on it is a code change, not a word in the text.
+## 3. Content file
 
-## 2. Why (one slide)
+- AS-10. `<topic>.md` holds every sentence, number, name and code line. The guide and the runbook say the same, with no drift.
+- AS-11. The lead paragraph is the description of the guide and of the runbook, word for word.
+- AS-12. One `###` section holds one idea and becomes one slide.
+- AS-13. A sentence with "?" is only a heading, a decision label or a self-check question. Never a rhetorical question.
+- AS-14. A heading that needs a figure gets `Media: <file>.svg` or `Figure request: <the one message>`, never a description of the looks. No request is left when the drafts are made.
 
-- **Problem:** 2 to 4 simple sentences. The pain the reader already feels.
-- **Goal:** one sentence: what this guide helps the reader solve.
-- **Source:** one source with the number or fact that backs the claim. Official or primary data only.
-- **Figure:** at best one figure that shows the problem. Callout style (Skill `svg-figures`, house styles) when the problem sits in several places.
+## 4. Why (one slide)
 
-## 3. What (concepts)
+- AS-15. The problem: the pain the reader already feels, in 6 sentences at most.
+- AS-16. The goal: one sentence, shown as the guide subtitle, not in the Why text.
+- AS-17. One official or primary source backs the number or fact behind the claim.
+- AS-18. One figure at most, first, with the text beside it. Callout style (SF-58 to SF-62) when the problem sits in several places.
 
-- 2 to 6 concepts. Each explains one part of the Why problem. A term that solves nothing in Why does not belong here.
-- Each concept has four parts: the term, a plain definition, what it costs or changes, and one self-check question the reader can answer from their own bill or console ("Do you pay for volumes no instance uses?"). A self-check question is not a rhetorical question: the reader can check the answer.
-- Each concept links to the How step that solves it ("Read more" to the step anchor). The What section is then the map, and the reader jumps from it to the detail.
-- Format: one interactive overview (Skill `interactive-figures`) or one slide per concept. Never both.
-- No separate "The steps" overview slide in How: the What overview does that job.
+## 5. What (concepts)
 
-## 4. How (steps)
+- AS-19. 2 to 6 concepts. Each explains one part of the Why problem. A term that solves nothing in Why is out.
+- AS-20. A concept has 4 parts: the term, a plain definition, what it costs or changes, and one self-check question the reader answers from their own bill or console ("Do you pay for volumes no instance uses?").
+- AS-21. Each concept links ("Read more") to the How step that solves it. What is the map: How has no "The steps" overview slide.
+- AS-22. Format: one interactive figure (sizes IF-21 and IF-23) or one slide a concept. Never both.
+- AS-23. Interactive format: `<topic>.md` lists each part, its views, and the step each view links to.
 
-- One slide per step. The step id is the same id the runbook uses for that step.
-- Layout, top to bottom: the RACI row, then text and code side by side at 50:50.
-- **Text:** one command or action, what to look for in the result, a link to the runbook step. Add detail here, not in What.
-- **Code:** AWS, Azure and GCP, each checked against the official docs of that cloud (Firecrawl). No checked command: no code panel for that cloud, never a command from memory.
-- Group long step lists in one sentence on the first step ("Steps 1 and 2 find the spend, steps 3 to 8 trim it, steps 9 and 10 guard the result.").
+## 6. How (steps) and runbook
 
-## 5. Runbook
+- AS-24. One slide a step. The slide id is the runbook step id.
+- AS-25. Usual order: find, decide, trim, design, commit. The commit step comes last.
+- AS-26. Layout: the RACI row on top, then text and code side by side at 50:50.
+- AS-27. The text starts with a command and says what to look for in the result. Detail goes here, not in What.
+- AS-28. The text ends with one check or caution sentence, then the link to the runbook step.
+- AS-29. A decision step has a question heading ("Step 2: Is the data still needed?") and is a decision in the runbook.
+- AS-30. More than 5 steps: step 1 names the groups in one sentence ("Steps 1 and 2 find the spend, steps 3 to 8 trim it.").
+- AS-31. Tables: 2 a step at most, 4 columns at most, 6 rows at most.
+- AS-32. Code: AWS, Azure and GCP, in that order, each checked against the official docs of that cloud (Firecrawl).
+- AS-33. No checked command: no code panel for that cloud. Never a command from memory.
+- AS-34. Code that runs the same on every cloud (such as a FOCUS query) is one panel, not three copies.
+- AS-35. The runbook is built 1:1 from How: same order, ids, titles and RACI. Start links to the first step, end to the last, each step to its slide. After every change to How, the step count matches and every anchor resolves.
+- AS-36. A topic with no fixed workflow gets a numbered list, not a runbook. The project writing guide says when.
 
-- Built from the How steps 1:1: same order, same ids, same titles, same RACI.
-- Each runbook step links back to its guide slide, and the start step links to step 1.
-- Check after every change to How: same count, every anchor resolves.
+## 7. Preview and cleanup
 
-## 6. Preview round
-
-- Show every figure and interactive page to the operator before upload: a rendered image, or the page in a viewer.
-- One round of feedback a figure. Record each correction as a rule for next time (the project writing guide or the skill that owns it).
-
-## 7. Cleanup before publishing
-
-1. List the media the draft names. List the media in the store with the guide's prefix.
-2. Every file in the store that no draft names: show the list to the operator, then remove it only with consent.
-3. Remove the slides, chapters and links that point to removed content. Every anchor resolves.
-4. Re-check the runbook 1:1 (section 5).
-
-## 8. Fastest way to the three drafts
-
-The three drafts are the content file `<topic>.md`, the runbook and the guide.
-
-1. One message: the questions in section 1.
-2. On the answer, in parallel: `content-writer` (the text, the step commands from Firecrawl) and one `graphics-architect` per figure (the figures need only the concept list).
-3. In parallel: `editor` on the text, `graphics-builder` per brief.
-4. Preview round (section 6).
-5. One pass makes the runbook and the guide from `<topic>.md` (the project's model author), runbook first, so the guide links to real step ids. Verify both, then save as drafts.
-6. Cleanup (section 7). The operator publishes.
-
-## Definition of Done
-
-- [ ] Why has a problem, a goal, one source and at most one figure.
-- [ ] Every concept maps to a Why problem and links to its How step.
-- [ ] Every step has RACI, text and code (or an explicit "no code"), and the same id in the runbook.
-- [ ] The runbook matches How 1:1; every anchor resolves.
-- [ ] No unused media in the store; the operator confirmed each removal.
+- AS-37. Asked for ideas: 3 options on one sheet (one PNG), unfiltered, the most literal one included, the recommendation last.
+- AS-38. Fix every issue the verifier, the harness or the render finds before you show it. Never ask about a problem you can fix.
+- AS-39. Show every figure and interactive page to the operator before upload: a rendered image, or the page in a viewer.
+- AS-40. One round of feedback a figure. Write each correction as a rule in the project writing guide or the skill that owns it.
+- AS-41. Upload only after the operator's yes. "Go" means: fix the reported points, then upload.
+- AS-42. Before publishing, list the media the drafts name, then the store files with the guide's own prefix (a wider prefix also lists other guides).
+- AS-43. Show each store file that no draft names. Remove it only on the operator's yes, while nobody edits.
+- AS-44. Keep the working files (options, revisions, briefs) in the repo drafts folder as history. Clean only the published store.
+- AS-45. Remove the slides, chapters and links that point to removed content. Then check AS-35 again.

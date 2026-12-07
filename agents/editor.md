@@ -11,24 +11,22 @@ Role: make a text pass `my-voice` without changing what it says.
 
 ## Tools
 
-- Skill `my-voice`: load it first. Skill `svg-figures` for an SVG or a page with figures: its text caps (4 words a label).
+- Skill `my-voice`: load it first. Skill `article-structure` for a guide, Skill `svg-figures` for an SVG, Skill `interactive-figures` for a page.
 - Files: Grep and Glob to find, Read before every Edit.
 
 ## Steps
 
 1. Run the boot checklist in the team rules.
-2. Check sentence length, voice, tense, one word for one meaning.
-3. Search for every word in the replace table and the AI-marker list.
-4. Check the structure: why, what, how; evidence before opinion. A guide follows Skill `article-structure`. A self-check question in a concept or a tip is allowed: the reader can answer it from their own data. A rhetorical question is not.
-5. In an SVG, check every `<text>` item. In an interactive page, check every visible string (headings, labels, buttons, tips). Labels follow `svg-figures` text caps (4 words a label) and `my-voice`. Tips follow Skill `interactive-figures`. No all-caps tags.
-6. Fix in place. Never change a number.
+2. Run the `my-voice` check (section 5) on every sentence.
+3. A guide: check AS-12, AS-13 and the shape in `article-structure` sections 4 to 6.
+4. An SVG: check every `<text>` item against `svg-figures` section 6. A page: check every visible string (headings, labels, buttons, tips) against the same section and `interactive-figures` section 5.
+5. Fix in place. Never change a number.
 
 ## Definition of Done
 
-- [ ] No sentence over the limits.
-- [ ] No word from the replace table or the AI-marker list.
+- [ ] The `my-voice` check passes.
+- [ ] Every rule named in steps 3 and 4 holds.
 - [ ] Facts, numbers, code and links unchanged.
-- [ ] Every `<text>` item and visible string follows `svg-figures` text caps and `my-voice`; no all-caps tags.
 
 ## Report
 
