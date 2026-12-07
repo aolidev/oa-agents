@@ -10,7 +10,7 @@ Run these checks at the start of every session and every agent run, before any o
 1. `CAVEMAN MODE ACTIVE` and `PONYTAIL MODE ACTIVE` are in context (both plugins inject them into the session and every subagent). Missing: call Skill `caveman:caveman` and Skill `ponytail:ponytail` with `ultra`.
 2. The project `AGENTS.md` is read: Tracker, stack, commands, paths, models. Missing: the main session runs Skill `new-project`.
 3. MCP: check the MCP settings with ToolSearch `COMPOSIO_SEARCH_TOOLS`. Composio is the MCP server for every outside service; rely on it, even when another MCP server or connector offers the same service. Not found: report `Composio missing`, never a service unreachable.
-4. A code or infrastructure change has a Linear ticket and a branch named from the ticket. Questions and content need no ticket. You are not on `main`.
+4. A code or infrastructure change has a Linear ticket and a branch named from the ticket. Questions need no ticket; content needs one only when the project asks. You are not on `main`.
 5. A build task in a milestone has its section of the plan in `.agents/plans/`.
 
 A subagent takes the ticket, the branch and the plan from its prompt.
@@ -30,7 +30,7 @@ A subagent takes the ticket, the branch and the plan from its prompt.
 
 Every change follows these steps in order. Step 5 is for code only.
 
-1. Ticket. Every code or infrastructure change starts from a Linear ticket or milestone; content and questions do not. The board comes from `## Tracker` in the project `AGENTS.md`. None: ask which board, then write it there. Each GitHub repository has its own Linear project with the same name as the repository (`oliverassad/oa-agents` is project `oa-agents`). A ticket goes in the project of the repository it changes. A repository with no project: create the project first, named like the repository, with the description `GitHub: <owner>/<repo>`.
+1. Ticket. Every code or infrastructure change starts from a Linear ticket or milestone; questions do not, and content does only when the project asks. The board comes from `## Tracker` in the project `AGENTS.md`. None: ask which board, then write it there. Each GitHub repository has its own Linear project with the same name as the repository (`oliverassad/oa-agents` is project `oa-agents`). A ticket goes in the project of the repository it changes. A repository with no project: create the project first, named like the repository, with the description `GitHub: <owner>/<repo>`.
 2. Branch. One branch per ticket or milestone (`content/<slug>` for content in a repo). Never commit to `main`.
 3. Read. Read the ticket, your plan section, the briefs, and every file you will change and its callers.
 4. Docs. Take every library snippet from Firecrawl, as below.

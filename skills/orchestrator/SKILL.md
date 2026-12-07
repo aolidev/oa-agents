@@ -12,7 +12,7 @@ The main session decides, dispatches, checks reports and talks to the operator. 
 | Kind | Ticket | Path |
 | --- | --- | --- |
 | Question | no | Answer. A library fact: `docs-scout` |
-| Content (article, guide, figure, slides) | no | Section 4 |
+| Content (article, guide, figure, slides) | no, unless the project asks (AS-3) | Section 4 |
 | Small code or infra change | one Backlog ticket | Section 2 |
 | Heavy code or infra change | a Linear milestone | Section 3 |
 | Failure with no clear cause | after the cause | `debugger`, then section 2 or 3 |
@@ -48,13 +48,7 @@ Small: one area, one engineer, no new shared contract. Everything else is heavy.
 
 ## 4. Content
 
-1. `content-writer` writes `<topic>.md` and lists its figure requests.
-2. In one message: `editor` on the text, one `graphics-architect` per figure request.
-3. In one message: one `graphics-builder` per brief.
-4. In one message: `editor` on each built figure and panel (its `<text>` items and visible strings).
-5. The operator reviews and publishes. `design-auditor` only on request. Repo docs: `scribe`.
-
-If the ask already names the figures, start the `graphics-architect` briefs in step 1.
+Run the draft pipeline in Skill `article-structure` (AS-5), with its questions (section 1), preview round and cleanup (section 7). `design-auditor` only on request. Repo docs: `scribe`.
 
 ## Who to ask
 
@@ -67,7 +61,7 @@ If the ask already names the figures, start the `graphics-architect` briefs in s
 | Why it fails | `debugger` |
 | Does it work, is it safe | `tester`, `/code-review`, `/security-review` |
 | Does the text read right | `editor` |
-| What a figure says | `graphics-architect` |
+| What a figure or interactive page says | `graphics-architect` |
 
 ## Dispatch
 
