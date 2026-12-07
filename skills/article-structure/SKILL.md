@@ -5,7 +5,7 @@ description: The shape of every guide or article - Why (one slide), What (2 to 6
 
 # Article structure
 
-The project writing guide wins on conflict: it maps this shape to its own blocks, ids and tools. Text follows Skill `my-voice`. Figures follow Skill `svg-figures`; interactive figures follow Skill `interactive-figures`.
+The project writing guide wins on conflict: it maps this shape to its own blocks, ids and tools. When the project names a template article, copy its shape for every new article unless the operator asks for another; read it before the first draft. Text follows Skill `my-voice`. Figures follow Skill `svg-figures`; interactive figures follow Skill `interactive-figures`.
 
 ## 1. Ask up front
 
