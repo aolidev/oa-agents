@@ -59,6 +59,24 @@ class Status(unittest.TestCase):
             self.assertEqual(text.strip(), out["systemMessage"])
             self.assertIn("--text", out["hookSpecificOutput"]["additionalContext"])
 
+    def test_antigravity_environment_reports_skills_and_rtk_plugin(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("caveman", "ponytail"):
+                skill_dir = Path(d, ".agents", "skills", name)
+                skill_dir.mkdir(parents=True, exist_ok=True)
+                (skill_dir / "SKILL.md").write_text(f"---\nname: {name}\n---\n")
+            rtk_dir = Path(d, ".gemini", "config", "plugins", "rtk")
+            rtk_dir.mkdir(parents=True, exist_ok=True)
+            (rtk_dir / "hooks.json").write_text("{}")
+            code, text = run_in(d, "--text")
+            self.assertEqual(code, 0)
+            self.assertEqual(len(text.strip().splitlines()), 7)
+            self.assertIn("installed 2 skills", text)
+            self.assertIn("Antigravity CLIs", text)
+            self.assertIn("caveman ok (skill)", text)
+            self.assertIn("ponytail ok (skill)", text)
+            self.assertIn("plugin on", text)
+
 
 if __name__ == "__main__":
     unittest.main()

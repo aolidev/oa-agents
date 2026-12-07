@@ -6,6 +6,7 @@ adds `additionalContext` for Claude. Fields: https://code.claude.com/docs/en/hoo
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -81,15 +82,42 @@ def modes():
     return f"caveman {caveman} (plugin {on('caveman@caveman')}), ponytail {ponytail} (plugin {on('ponytail@ponytail')}), rtk {rtk} ({hook})"
 
 
+def is_antigravity():
+    return "--antigravity" in sys.argv or (not CLAUDE.exists() and (HOME / ".agents" / "skills").is_dir())
+
+
+def antigravity_plugins():
+    names = [name for name in ("gh", "gdrive", "gdocs", "gsheets", "gslides", "gcalendar") if shutil.which(name)]
+    return ", ".join(names) or "none"
+
+
+def antigravity_modes():
+    caveman = "ok" if (HOME / ".agents/skills/caveman/SKILL.md").is_file() else "missing"
+    ponytail = "ok" if (HOME / ".agents/skills/ponytail/SKILL.md").is_file() else "missing"
+    rtk = run("rtk", "--version").removeprefix("rtk ") or "missing"
+    plugin = "plugin on" if (HOME / ".gemini/config/plugins/rtk/hooks.json").is_file() else "plugin off"
+    return f"caveman {caveman} (skill), ponytail {ponytail} (skill), rtk {rtk} ({plugin})"
+
+
 def block(plugin, project):
-    lines = [
-        f"Rules: team AGENTS.md {found(Path(plugin) / 'AGENTS.md')}, MODELS.md {found(Path(plugin) / 'MODELS.md')}, project AGENTS.md {found(Path(project) / 'AGENTS.md')}",
-        f"Agents and skills: team {count(plugin, 'agents/*.md')} agents, {count(plugin, 'skills/*/SKILL.md')} skills; project {count(Path(project) / '.claude', 'agents/*.md')} agents, {count(Path(project) / '.claude', 'skills/*/SKILL.md')} skills",
-        f"MCP: config {mcp_servers(project)}; Composio check (ToolSearch COMPOSIO_SEARCH_TOOLS)",
-        f"Modes: {modes()}",
-        f"Linear: {tracker(project)}",
-        f"GitHub: {github(project)}",
-    ]
+    if is_antigravity():
+        lines = [
+            f"Rules: team AGENTS.md {found(Path(plugin) / 'AGENTS.md')}, MODELS.md {found(Path(plugin) / 'MODELS.md')}, project AGENTS.md {found(Path(project) / 'AGENTS.md')}",
+            f"Agents and skills: team {count(plugin, 'agents/*.md')} agents, {count(plugin, 'skills/*/SKILL.md')} skills; installed {count(HOME / '.agents/skills', '*/SKILL.md')} skills",
+            f"MCP: Antigravity CLIs {antigravity_plugins()}; Composio missing (use native plugins or connect MCP)",
+            f"Modes: {antigravity_modes()}",
+            f"Linear: {tracker(project)}",
+            f"GitHub: {github(project)}",
+        ]
+    else:
+        lines = [
+            f"Rules: team AGENTS.md {found(Path(plugin) / 'AGENTS.md')}, MODELS.md {found(Path(plugin) / 'MODELS.md')}, project AGENTS.md {found(Path(project) / 'AGENTS.md')}",
+            f"Agents and skills: team {count(plugin, 'agents/*.md')} agents, {count(plugin, 'skills/*/SKILL.md')} skills; project {count(Path(project) / '.claude', 'agents/*.md')} agents, {count(Path(project) / '.claude', 'skills/*/SKILL.md')} skills",
+            f"MCP: config {mcp_servers(project)}; Composio check (ToolSearch COMPOSIO_SEARCH_TOOLS)",
+            f"Modes: {modes()}",
+            f"Linear: {tracker(project)}",
+            f"GitHub: {github(project)}",
+        ]
     return "Boot status\n" + "\n".join(f"{i}. {l}" for i, l in enumerate(lines, 1))
 
 

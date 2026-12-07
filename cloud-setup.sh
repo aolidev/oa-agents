@@ -5,18 +5,24 @@
 # Installs rtk and links skills from oa-agents, caveman, and ponytail into ~/.agents/skills.
 set -euo pipefail
 
-# Non-interactive bash shells (including BASH_ENV) load ~/.local/bin: the line goes
-# first, above the interactive guard, so no part of ~/.bashrc is deleted.
-LINE='export PATH="$HOME/.local/bin:$PATH"'
-if ! grep -qxF "$LINE" "$HOME/.bashrc" 2>/dev/null; then
-  { echo "$LINE"; cat "$HOME/.bashrc" 2>/dev/null || true; } > "$HOME/.bashrc.new" && mv "$HOME/.bashrc.new" "$HOME/.bashrc"
-fi
+# Non-interactive bash shells (including BASH_ENV) load ~/.local/bin and OA_AGENTS_HOME:
+# lines go first, above the interactive guard, so no part of ~/.bashrc is deleted.
+for LINE in \
+  'export PATH="$HOME/.local/bin:$PATH"' \
+  'export OA_AGENTS_HOME="$HOME/.agents/oa-agents"'
+do
+  if ! grep -qxF "$LINE" "$HOME/.bashrc" 2>/dev/null; then
+    { echo "$LINE"; cat "$HOME/.bashrc" 2>/dev/null || true; } > "$HOME/.bashrc.new" && mv "$HOME/.bashrc.new" "$HOME/.bashrc"
+  fi
+done
 export PATH="$HOME/.local/bin:$PATH"
+export OA_AGENTS_HOME="$HOME/.agents/oa-agents"
 
-# 1. Install rtk if missing
+# 1. Install rtk if missing and register its Antigravity plugin
 if ! command -v rtk >/dev/null 2>&1; then
   curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh
 fi
+rtk init --agent antigravity --global --auto-patch >/dev/null 2>&1 || true
 
 # 2. Clone plugin skill repos
 PLUGINS_DIR="$HOME/.local/share/plugins"
@@ -30,24 +36,43 @@ if [ ! -d "$PLUGINS_DIR/ponytail/.git" ]; then
   git clone --depth 1 https://github.com/DietrichGebert/ponytail.git "$PLUGINS_DIR/ponytail"
 fi
 
-# Locate oa-agents skills (current checkout, mounted workspace, or fallback clone)
+# Locate oa-agents (pinned ref, current checkout, mounted workspace, or default clone)
+OA_AGENTS_REPO="${OA_AGENTS_REPO:-https://github.com/aolidev/oa-agents.git}"
+OA_AGENTS_REF="${OA_AGENTS_REF:-}"
+
 SCRIPT_DIR=""
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 fi
 
-if [ -n "$SCRIPT_DIR" ] && [ -d "$SCRIPT_DIR/skills" ]; then
+if [ -n "$OA_AGENTS_REF" ]; then
+  if [ -n "$SCRIPT_DIR" ] && [ "$SCRIPT_DIR" = "$PLUGINS_DIR/oa-agents" ] && [ -d "$SCRIPT_DIR/skills" ]; then
+    OA_AGENTS_DIR="$SCRIPT_DIR"
+  else
+    if [ ! -d "$PLUGINS_DIR/oa-agents/.git" ]; then
+      git clone --depth 1 --branch "$OA_AGENTS_REF" "$OA_AGENTS_REPO" "$PLUGINS_DIR/oa-agents"
+    else
+      git -C "$PLUGINS_DIR/oa-agents" fetch --depth 1 origin "$OA_AGENTS_REF"
+      git -C "$PLUGINS_DIR/oa-agents" checkout --detach FETCH_HEAD
+    fi
+    OA_AGENTS_DIR="$PLUGINS_DIR/oa-agents"
+  fi
+elif [ -n "$SCRIPT_DIR" ] && [ -d "$SCRIPT_DIR/skills" ]; then
   OA_AGENTS_DIR="$SCRIPT_DIR"
+elif [ -d "$HOME/aolidev/oa-agents/skills" ]; then
+  OA_AGENTS_DIR="$HOME/aolidev/oa-agents"
 elif [ -d "$HOME/oliverassad/oa-agents/skills" ]; then
   OA_AGENTS_DIR="$HOME/oliverassad/oa-agents"
 else
   if [ ! -d "$PLUGINS_DIR/oa-agents/.git" ]; then
-    git clone --depth 1 https://github.com/oliverassad/oa-agents.git "$PLUGINS_DIR/oa-agents"
+    git clone --depth 1 "$OA_AGENTS_REPO" "$PLUGINS_DIR/oa-agents"
   fi
   OA_AGENTS_DIR="$PLUGINS_DIR/oa-agents"
 fi
 
-# 3. Link skills into ~/.agents/skills
+# 3. Link oa-agents root and skills into ~/.agents
+ln -sfn "$OA_AGENTS_DIR" "$HOME/.agents/oa-agents"
+
 for d in "$OA_AGENTS_DIR"/skills/*/; do
   [ -d "$d" ] || continue
   ln -sfn "${d%/}" "$SKILLS_DIR/$(basename "$d")"

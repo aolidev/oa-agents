@@ -6,10 +6,10 @@ Shared rules for every project and every agent. The project's own `AGENTS.md` wi
 
 Run these checks at the start of every session and every agent run, before any other work.
 
-0. The plugin's SessionStart hook (`hooks/status.py`) takes the boot status: rules, agents and skills, MCP, modes, Linear project, GitHub repository. It runs while the other plugins still start, so a line can read `off` or `missing`. Fix each such line, run the Composio check (step 3), then run the hook again with `--text`. The first reply of a session opens with that second block, every line green, before any work on the request.
-1. `CAVEMAN MODE ACTIVE` and `PONYTAIL MODE ACTIVE` are in context (both plugins inject them into the session and every subagent). Missing: call Skill `caveman:caveman` and Skill `ponytail:ponytail` with `ultra`.
+0. The plugin's SessionStart hook (`hooks/status.py`) takes the boot status: rules, agents and skills, MCP, modes, Linear project, GitHub repository. It runs while the other plugins still start, so a line can read `off` or `missing`. Fix each such line, run the Composio check (step 3), then run the hook again with `--text`. The first reply of a session opens with that second block, every line green, before any work on the request. In Antigravity cloud VMs (no Claude hooks), run `python3 ~/.agents/oa-agents/hooks/status.py --text` (or `python3 hooks/status.py --text` inside `oa-agents`).
+1. `CAVEMAN MODE ACTIVE` and `PONYTAIL MODE ACTIVE` are in context (both plugins inject them into the session and every subagent). Missing: call Skill `caveman:caveman` and Skill `ponytail:ponytail` with `ultra` (in Antigravity, load skills by plain name via `lookup_skill`: `caveman`, `ponytail`).
 2. The project `AGENTS.md` is read: Tracker, stack, commands, paths, models. Missing: the main session runs Skill `new-project`.
-3. MCP: check the MCP settings with ToolSearch `COMPOSIO_SEARCH_TOOLS`. Composio is the MCP server for every outside service; rely on it, even when another MCP server or connector offers the same service. Not found: report `Composio missing`, never a service unreachable.
+3. MCP: check the MCP settings with ToolSearch `COMPOSIO_SEARCH_TOOLS`. Composio is the MCP server for every outside service; rely on it, even when another MCP server or connector offers the same service. Not found: report `Composio missing`, never a service unreachable. In Antigravity (no `ToolSearch`), use connected OAuth plugin CLIs (`gh`, `gdrive`) and configured MCP tools; if Composio MCP is absent, report `Composio missing`.
 4. A code or infrastructure change has a Linear ticket and a branch named from the ticket. Questions and content need no ticket. You are not on `main`.
 5. A build task in a milestone has its section of the plan in `.agents/plans/`.
 
@@ -18,7 +18,7 @@ A subagent takes the ticket, the branch and the plan from its prompt.
 ## Modes
 
 - caveman and ponytail are on. Chat answers are caveman. Code changes are ponytail.
-- rtk rewrites shell commands. Run tools by bare name (`git`, `bun`, `npm`), never by absolute path (`/usr/bin/git`).
+- rtk rewrites shell commands. Run tools by bare name (`git`, `bun`, `npm`), never by absolute path (`/usr/bin/git`). In Antigravity, `cloud-setup.sh` runs `rtk init --agent antigravity --global --auto-patch`; if the host does not run the hook, invoke `rtk <cmd>` explicitly when compressed output helps.
 - Text a person reads later (docs, tickets, commits, comments) follows Skill `my-voice`.
 
 ## Services

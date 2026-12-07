@@ -90,3 +90,11 @@ COMMANDS: <install, typecheck, lint, test>
 
 - Check each report against its Definition of Done; a missing box goes back.
 - To resume, read the plan, the ticket states and `git worktree list` first.
+
+## Antigravity dispatch
+
+- **Main session:** runs in Antigravity Plan/Execute turns (planning model investigates, designs and reviews; execution model dispatches and merges after `exit_plan_mode`).
+- **Register on demand:** Antigravity does not auto-load `agents/*.md`. Before the first invoke of a role in a session, call `define_subagent` with `name`, `description`, `system_prompt` combined from `~/.agents/oa-agents/AGENTS.md` and `~/.agents/oa-agents/agents/<role>.md`, `enable_write_tools` and `enable_mcp_tools` from `MODELS.md` (`## Antigravity`), and `enable_subagent_tools: false`.
+- **Invoke and fan out:** call `invoke_subagent` with all parallel agents in one call, passing `Model` from `MODELS.md` (`## Antigravity`) and `Workspace: "inherit"` (Antigravity cloud VMs do not support `branch` or `share`).
+- **Parallel isolation:** create lane worktrees (`git worktree add .worktrees/<ticket> -b <ticket-branch> <milestone-branch>`) before fan-out and pass the worktree path in each engineer's `BRANCH:` prompt field.
+- **Reuse and wait:** continue an active subagent with `send_message`; never poll `manage_subagents` in a loop (Antigravity wakes the orchestrator reactively). Use built-in `browser` (`flash`) for UI checks and `research` (`flash`) for quick read-only searches.
