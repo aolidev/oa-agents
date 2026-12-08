@@ -2,7 +2,7 @@
 # Antigravity / Gemini cloud environment setup ONLY.
 # Do NOT use automatically for Claude Code or other agents — Claude Code uses
 # install.sh and native marketplace plugins (hooks, subagents, MCP) instead.
-# Installs rtk and links skills from oa-agents, caveman, and ponytail into ~/.agents/skills.
+# Installs rtk and links skills from oa-agents, caveman, and ponytail into ~/.agents/skills, plus oa-status and oa-verify-svg shims.
 set -euo pipefail
 
 # Non-interactive bash shells (including BASH_ENV) load ~/.local/bin and OA_AGENTS_HOME:
@@ -50,10 +50,10 @@ if [ -n "$OA_AGENTS_REF" ]; then
     OA_AGENTS_DIR="$SCRIPT_DIR"
   else
     if [ ! -d "$PLUGINS_DIR/oa-agents/.git" ]; then
-      git clone --depth 1 --branch "$OA_AGENTS_REF" "$OA_AGENTS_REPO" "$PLUGINS_DIR/oa-agents"
+      git -c advice.detachedHead=false clone --depth 1 --branch "$OA_AGENTS_REF" "$OA_AGENTS_REPO" "$PLUGINS_DIR/oa-agents"
     else
       git -C "$PLUGINS_DIR/oa-agents" fetch --depth 1 origin "$OA_AGENTS_REF"
-      git -C "$PLUGINS_DIR/oa-agents" checkout --detach FETCH_HEAD
+      git -C "$PLUGINS_DIR/oa-agents" -c advice.detachedHead=false checkout --detach FETCH_HEAD
     fi
     OA_AGENTS_DIR="$PLUGINS_DIR/oa-agents"
   fi
@@ -85,3 +85,19 @@ for repo in caveman ponytail; do
     ln -sfn "$d" "$SKILLS_DIR/$(basename "$d")"
   done
 done
+
+# 4. Install CLI shims into ~/.local/bin
+BIN_DIR="$HOME/.local/bin"
+mkdir -p "$BIN_DIR"
+
+cat > "$BIN_DIR/oa-status" <<'EOF'
+#!/usr/bin/env bash
+exec python3 "${OA_AGENTS_HOME:-$HOME/.agents/oa-agents}/hooks/status.py" --text "$@"
+EOF
+
+cat > "$BIN_DIR/oa-verify-svg" <<'EOF'
+#!/usr/bin/env bash
+exec python3 "${OA_AGENTS_HOME:-$HOME/.agents/oa-agents}/skills/svg-figures/verify_svg.py" "$@"
+EOF
+
+chmod +x "$BIN_DIR/oa-status" "$BIN_DIR/oa-verify-svg"

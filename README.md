@@ -31,26 +31,18 @@ To install only the plugin from inside Claude Code:
 
 ## Antigravity
 
-`cloud-setup.sh` sets up Antigravity cloud VMs. It installs `rtk` and sets up its Antigravity plugin. It also links `oa-agents` to `~/.agents/oa-agents` and links all skills into `~/.agents/skills/`.
+`cloud-setup.sh` sets up Antigravity cloud VMs. It installs `rtk` and sets up its Antigravity plugin. It links `oa-agents` to `~/.agents/oa-agents` and links all skills into `~/.agents/skills/`. It also installs `oa-status` and `oa-verify-svg` into `~/.local/bin`.
 
-Use a project setup script at `/home/antigravity/env-setup.sh` to pin the `antigravity-v1` tag across VMs:
+Use [`env-setup.sh`](env-setup.sh) pinned to `antigravity-v2` in two ways:
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-export OA_AGENTS_REF="antigravity-v1"
-DIR="$HOME/.local/share/plugins/oa-agents"
-mkdir -p "$HOME/.local/share/plugins"
-if [ ! -d "$DIR/.git" ]; then
-  git clone --depth 1 --branch "$OA_AGENTS_REF" https://github.com/aolidev/oa-agents.git "$DIR"
-else
-  git -C "$DIR" fetch --depth 1 origin "$OA_AGENTS_REF"
-  git -C "$DIR" checkout --detach FETCH_HEAD
-fi
-bash "$DIR/cloud-setup.sh"
+1. Project-scoped: copy [`env-setup.sh`](env-setup.sh) to `/home/antigravity/env-setup.sh`.
+2. Repo-scoped: add `.agents/environment.json` to any repository (Skill `new-project` creates this file):
+
+```json
+{
+  "install": "curl -fsSL https://raw.githubusercontent.com/aolidev/oa-agents/antigravity-v2/env-setup.sh | bash"
+}
 ```
-
-Another repository can pull the same tag from `.agents/environment.json`. Run `bash <(curl -fsSL https://raw.githubusercontent.com/aolidev/oa-agents/antigravity-v1/cloud-setup.sh)` with `OA_AGENTS_REF=antigravity-v1`.
 
 ## Boot status
 

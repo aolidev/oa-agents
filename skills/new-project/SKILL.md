@@ -32,4 +32,12 @@ Design reference: <path>
 3. Ask the operator for the Linear board (list teams and projects through Composio). Write it into `## Tracker`.
 4. Claude Code loads `CLAUDE.md`, not `AGENTS.md`. Make `@AGENTS.md` the first line of `CLAUDE.md`. Create the file if it is missing.
 5. Add `.worktrees/` to `.gitignore`. The orchestrator puts the lane worktrees there.
-6. List the files written. Do not commit unless asked.
+6. Antigravity cloud VMs read `.agents/environment.json`. Create it if missing (never overwrite an existing one; if it already has an `install` command without `oa-agents`, append `&& curl -fsSL https://raw.githubusercontent.com/aolidev/oa-agents/antigravity-v2/env-setup.sh | bash`):
+
+```json
+{
+  "install": "curl -fsSL https://raw.githubusercontent.com/aolidev/oa-agents/antigravity-v2/env-setup.sh | bash"
+}
+```
+
+7. List the files written. Do not commit unless asked.
